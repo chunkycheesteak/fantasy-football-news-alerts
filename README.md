@@ -164,3 +164,8 @@ made-up league. Never commit `.env`.
 
 This project isn't affiliated with the NFL, FantasyPros or any fantasy platform. It was built with
 help from [Claude Code](https://claude.com/claude-code).
+
+## License
+
+The code is available under the [MIT License](LICENSE). The player data and projections it downloads
+have their own terms.
