@@ -11,7 +11,7 @@ rb_targets_to_rbs = 0.75
 receiver_targets_to_receivers = 0.95
 
 # Which verdicts send a notification. Other alerts are still logged.
-notify_on = ["YES", "MAYBE"]
+notify_on = ["YES", "MAYBE", "NO"]
 
 # Your default league's scoring. Files in leagues/ can change any of these for one league.
 # Run dbt build after changing them.

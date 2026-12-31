@@ -107,11 +107,11 @@ class MessageTests(unittest.TestCase):
         self.assertTrue(message["title"].startswith(result["verdict"]))
         self.assert_valid(result, message, names)
 
-    def test_no_is_written_but_not_notified(self):
+    def test_no_is_written_and_notified(self):
         result = made_up_result(move(0.2, 0.2, 0.2, 0.2))
         message = template_message(result)
         self.assertEqual(result["verdict"], "NO")
-        self.assertNotIn("NO", load_notify_on())
+        self.assertIn("NO", load_notify_on())
         self.assertTrue(message["title"].startswith("NO: "))
         self.assertIn("No move recommended", message["body"])
         self.assert_valid(result, message)

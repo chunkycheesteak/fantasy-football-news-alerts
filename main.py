@@ -166,10 +166,11 @@ def create_message(alert, found, demo=None):
     nfl_names = {name for name, _ in league["nfl_players"]}
     notified = result["verdict"] in load_notify_on()
     message, path, problem = write_message(result, nfl_names)
-    if demo:
+    if result["verdict"] == "NO":
         # Claude's title for a NO can still name the move, which reads like advice to make it.
-        title = "NO: No move recommended" if result["verdict"] == "NO" else message["title"]
-        message["title"] = f"DEMO - {title}"
+        message["title"] = "NO: No move recommended"
+    if demo:
+        message["title"] = f"DEMO - {message['title']}"
         # A demo sends any verdict, but only when asked.
         print_message(message, path, problem, True, sender="demo.py --notify")
     else:

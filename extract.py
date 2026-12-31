@@ -38,7 +38,9 @@ Fields:
   the player's next game. Otherwise null, including when "out" only introduces a
   longer absence such as "out 4-6 weeks".
 - practice_status: "did_not_practice", "limited" or "full" if the alert says how much
-  the player took part in his latest practice. Otherwise null.
+  the player took part in his latest practice. Being absent, or not seen or spotted at
+  practice, counts as "did_not_practice", even if reporters only watched part of it.
+  Otherwise null.
 - certainty: "confirmed" if stated as fact, "reported" if credited to a source or
   reporter or report, even with a word like "expected", and "speculative" if worded
   as a possibility or rumor. An official status such as questionable is itself a

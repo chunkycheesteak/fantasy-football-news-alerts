@@ -32,7 +32,7 @@ flowchart LR
 | Missing work | `redistribute.py` | Shares his carries, targets and passes among teammates |
 | Advice | `recommend.py`, `roster_moves.py` | Compares your best lineup before and after each move: YES, MAYBE or NO |
 | Message | `message.py` | Claude writes a short message. If a check finds a wrong number or name, a template is used |
-| Notify | `notify.py` | Sends YES and MAYBE results to your phone with [ntfy](https://ntfy.sh) |
+| Notify | `notify.py` | Sends the result to your phone with [ntfy](https://ntfy.sh). `notify_on` in `config.toml` picks which verdicts are sent |
 
 Every run is saved in a table called `alerts_log`. The player data is stored in DuckDB and prepared
 with dbt.
