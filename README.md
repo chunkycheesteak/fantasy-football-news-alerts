@@ -5,7 +5,8 @@ A Python app that turns NFL news alerts into fantasy football add/drop advice on
 When an alert says a player is hurt, the app estimates how long he'll be out, works out which
 teammates should get his work, and checks whether adding one of them would improve your lineup.
 
-This is a personal learning project. The advice is an estimate, not a promise.
+This is a personal learning project. The advice is an estimate, not a promise. I review every
+suggestion and make any roster moves myself. The app does not make transactions.
 
 ## How it works
 
