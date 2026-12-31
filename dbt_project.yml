@@ -1,0 +1,12 @@
+name: fantasy
+version: "1.0.0"
+profile: fantasy
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  fantasy:
+    +materialized: table
+    staging:
+      +materialized: view

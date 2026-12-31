@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: stg_player_ids
+    description: Links each player's gsis ID to their Pro Football Reference ID.
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+      - name: pfr_id
+        data_tests: [unique, not_null]
+
+  - name: stg_games
+    description: One row per game with its teams, date and kickoff time.
+    columns:
+      - name: game_id
+        data_tests: [unique, not_null]
+      - name: home_team
+        data_tests: [not_null]
+      - name: away_team
+        data_tests: [not_null]
+
+  - name: stg_player_stats
+    description: One row per player per game with pass attempts, carries, targets and PPR points.
+
+  - name: stg_snap_counts
+    description: One row per player per game with offensive snaps.
+
+  - name: player_game_usage
+    description: One row per player per regular-season game.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: game_id
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: team
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+
+  - name: stg_weekly_rosters
+    description: One row per player per team per week with his roster status.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: team
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+      - name: roster_status
+        data_tests: [not_null]
+
+  - name: stg_depth_charts
+    description: One row per player per listed position in each depth chart snapshot.
+    columns:
+      - name: snapshot_time_utc
+        data_tests: [not_null]
+      - name: team
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+      - name: depth_rank
+        data_tests: [not_null]
+
+  - name: team_game_usage
+    description: One row per QB, RB, WR or TE per regular-season game, with his shares of team usage.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: game_id
+        data_tests: [not_null]
+      - name: team
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+
+  - name: scoring_settings
+    description: One row per league with its scoring, from config.toml and leagues/.
+    columns:
+      - name: league
+        data_tests: [unique, not_null]
+
+  - name: player_game_points
+    description: One row per league and player per game with passing, rushing, receiving and misc points.
+    columns:
+      - name: league
+        data_tests: [not_null]
+      - name: total_points
+        data_tests: [not_null]
+
+  - name: player_baseline_by_week
+    description: One row per league, player and week, projected from earlier weeks of that season.
+    columns:
+      - name: league
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: team
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+
+  - name: baseline_backtest
+    description: Average error and bias of the 2025 baselines, by league and position.
+
+  - name: fp_baseline
+    description: >
+      One row per league, FantasyPros snapshot, player and remaining week, in the same shape
+      as player_baseline_by_week. Targets are worked out from projected receptions.
+    columns:
+      - name: league
+        data_tests: [not_null]
+      - name: snapshot_fetched_at
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: player_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]

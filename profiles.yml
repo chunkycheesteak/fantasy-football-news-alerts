@@ -1,0 +1,8 @@
+# Run dbt from this folder, because the database path is relative to it.
+fantasy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: fantasy.duckdb
+      threads: 4

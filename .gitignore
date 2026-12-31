@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Downloaded data and the DuckDB database
+data/
+*.duckdb
+*.duckdb.wal
+
+# dbt output
+target/
+logs/
+
+# Your league and roster
+league_settings.yaml
+roster*.csv
+!roster.example.csv
+available_players.csv

@@ -1,0 +1,24 @@
+# A made-up league. Copy this file to league_settings.yaml and enter your own league's rules.
+# The name shown at the start of each notification.
+league_name: Example League
+
+starting_slots:
+  QB: 1
+  RB: 2
+  WR: 2
+  TE: 1
+  FLEX: 1
+  SUPERFLEX: 0
+  # Kickers and defenses are recorded here but left out of add/drop comparisons.
+  K: 1
+  DEF: 1
+
+flex_eligible: [RB, WR, TE]
+superflex_eligible: [QB, RB, WR, TE]
+
+# Bench slots don't include IR slots.
+bench_size: 6
+ir_slots: 1
+
+# A player with one of these statuses can go in an IR slot.
+ir_eligible_statuses: [IR, Out]

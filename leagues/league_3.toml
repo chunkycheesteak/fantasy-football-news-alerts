@@ -1,0 +1,19 @@
+# Placeholder. Fill this in, set enabled to true, then run dbt build.
+# The file name (league_3) is what you type after --league.
+name = "League 3"
+enabled = false
+
+# List only what differs from [scoring] in config.toml. Remove the # to use a line.
+[scoring]
+# reception = 1.0
+# passing_yards_per_point = 25
+# passing_td = 6
+# interception = -1
+# rushing_yards_per_point = 10
+# rushing_td = 6
+# receiving_yards_per_point = 10
+# receiving_td = 6
+# fumble_lost = -1
+# two_point_conversion = 2
+# fumble_recovery_td = 6
+# return_td = 6

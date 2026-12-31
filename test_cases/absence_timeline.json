@@ -1,0 +1,16 @@
+{
+  "received": "2026-11-17T12:00:00-05:00",
+  "title": "FF News",
+  "subtitle": "",
+  "body": "Dante Okerlund out 4-6 weeks with a high ankle sprain",
+  "test_team": "HOU",
+  "expected_p_out": [
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    0
+  ]
+}

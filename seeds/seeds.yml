@@ -1,0 +1,44 @@
+version: 2
+
+seeds:
+  - name: absence_rules
+    description: >
+      Editable chances of missing each of the team's next games. When several rules
+      match, the lowest priority number wins. "game" is a game number since the news,
+      "min" or "max" (every game up to the stated absence_games_min or max), or
+      "later" (every game not covered by another line). Run dbt build after editing.
+    config:
+      column_types:
+        rule: varchar
+        priority: integer
+        game: varchar
+        p_out: double
+    columns:
+      - name: rule
+        data_tests: [not_null]
+      - name: priority
+        data_tests: [not_null]
+      - name: game
+        data_tests: [not_null]
+      - name: p_out
+        data_tests: [not_null]
+
+  - name: allocation_overrides
+    description: >
+      Editable shares that replace the calculated ones for a news player and opportunity
+      type (carries, targets or pass_attempts). Shares are scaled to add up to 1. source is
+      manual or llm. An override applies to every alert about that player, including old
+      ones, so remove it before backtesting him. Run dbt build after editing.
+    config:
+      column_types:
+        news_player: varchar
+        opportunity_type: varchar
+        teammate: varchar
+        share: double
+        reason: varchar
+        source: varchar
+    columns:
+      - name: news_player
+        data_tests: [not_null]
+      - name: teammate
+        data_tests: [not_null]

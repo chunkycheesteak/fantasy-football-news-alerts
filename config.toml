@@ -1,0 +1,53 @@
+# The last NFL week that counts in your fantasy league.
+fantasy_season_end_week = 17
+
+# The fraction of a missing player's passes, carries and targets that teammates take over
+# (0 to 1).
+absorption_rate = 1.0
+
+# How much of a missing player's targets stay in his position group (0 to 1). The rest go to
+# the other group. In 2021-2026 games it was about 77% for RBs and 96% for WRs and TEs.
+rb_targets_to_rbs = 0.75
+receiver_targets_to_receivers = 0.95
+
+# Which verdicts send a notification. Other alerts are still logged.
+notify_on = ["YES", "MAYBE"]
+
+# Your default league's scoring. Files in leagues/ can change any of these for one league.
+# Run dbt build after changing them.
+[scoring]
+reception = 0.5
+passing_yards_per_point = 25
+passing_td = 4
+interception = -2
+rushing_yards_per_point = 10
+rushing_td = 6
+receiving_yards_per_point = 10
+receiving_td = 6
+fumble_lost = -2
+two_point_conversion = 2
+# Any fumble a player recovers for a touchdown, and any kick or punt return touchdown.
+fumble_recovery_td = 6
+return_td = 6
+
+# When to recommend adding a player, in points your best lineup would gain per week.
+# YES needs yes_average. MAYBE needs maybe_average, or one week of at least maybe_single_week.
+[verdict]
+yes_average = 2.0
+maybe_average = 1.0
+maybe_single_week = 2.0
+
+# Who to compare when the news player is on your roster: the best available players at his
+# position, then the best flex players not already included.
+[candidate_pool]
+RB = { same_position = 5, flex = 5 }
+WR = { same_position = 5, flex = 5 }
+TE = { same_position = 5, flex = 5 }
+# flex_if_superflex replaces flex if your league has a SUPERFLEX slot.
+QB = { same_position = 5, flex = 0, flex_if_superflex = 5 }
+
+# The made-up league in demo.py. Players ranked up to teams x rostered_per_team at their position
+# are on other rosters: with 12 teams, that's the top 12 QBs and TEs and the top 30 RBs and WRs.
+[demo]
+teams = 12
+rostered_per_team = { QB = 1, RB = 2.5, WR = 2.5, TE = 1 }

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      nflverse files loaded by load_data.py, where every column is text, and FantasyPros
+      tables made by fetch_fantasypros.py. Run both scripts before the first dbt build.
+    schema: raw
+    tables:
+      - name: player_stats
+      - name: weekly_rosters
+      - name: snap_counts
+      - name: depth_charts
+      - name: games
+      - name: fp_projection_snapshots
+      - name: fp_player_map
