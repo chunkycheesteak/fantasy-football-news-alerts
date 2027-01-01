@@ -43,7 +43,7 @@ from candidates import (
 from extract import MODEL, ExtractionError, get_api_key
 from hindsight import look_back, print_hindsight
 from main import process_alert
-from message import VERDICTS, find_numbers, unknown_names
+from message import VERDICTS, add_news, find_numbers, unknown_names
 from notify import NotifyError, get_topic, send_message
 from recommend import (
     AVAILABLE,
@@ -502,8 +502,8 @@ def run_demo(options, seed):
     log["notified"] = False
     if options.notify and log.get("message"):
         # Unlike live alerts, a demo sends a NO too, so you can see that it finished.
-        body = f"Fake news: {alert['body']}\n\n{log['message']['body']}"
-        log["notified"], log["delivery"] = send_message({**log["message"], "body": body}, get_topic())
+        message = add_news(log["message"], alert, label="Fake news")
+        log["notified"], log["delivery"] = send_message(message, get_topic())
         print(f"\nNotification: {log['delivery']}")
     elif options.notify:
         print("\nNotification: not sent, because the demo stopped early")

@@ -29,6 +29,7 @@ from alerts_log import LogError, recent_alerts, save_run
 from candidates import DATABASE, CandidateError, parse_received
 from fetch_fantasypros import SNAPSHOTS
 from main import REQUIRED_FIELDS, process_alert
+from message import add_news
 from notify import NotifyError, get_topic, send_message
 from recommend import SETTINGS
 
@@ -149,7 +150,8 @@ class AlertWorker:
             outcome = connection_test(alert) if is_test else self.process(alert)
             wanted, outcome["notified"] = outcome.get("notified"), False
             if wanted:
-                outcome["notified"], outcome["delivery"] = self.send(outcome["message"])
+                message = outcome["message"] if is_test else add_news(outcome["message"], alert)
+                outcome["notified"], outcome["delivery"] = self.send(message)
                 if not outcome["notified"]:
                     outcome["status"] = "not delivered"
         except Exception as error:

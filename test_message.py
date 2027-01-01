@@ -15,9 +15,11 @@ from extract import AlertFacts
 from message import (
     BODY_CHARACTERS,
     DETAIL_WORDS,
+    NEWS_CHARACTERS,
     TITLE_CHARACTERS,
     AlertMessage,
     MessageError,
+    add_news,
     build_result,
     check_message,
     league_prefix,
@@ -194,6 +196,15 @@ class FallbackTests(unittest.TestCase):
             raise MessageError("the call to Claude failed")
 
         self.assertEqual(write_message(self.result, NFL_NAMES, fail)[1:], ("template", "the call to Claude failed"))
+
+    def test_news_comes_first(self):
+        message = {"title": "NO", "body": "No move.", "detail": "Why."}
+        added = add_news(message, {"body": "A is out.\n\nB starts."})
+        self.assertEqual(added, {**message, "body": "News: A is out. B starts.\n\nNo move."})
+        self.assertEqual(message["body"], "No move.")
+        news = add_news(message, {"body": "word " * 500})["body"].split("\n\n")[0]
+        self.assertLessEqual(len(news), len("News: ") + NEWS_CHARACTERS)
+        self.assertTrue(news.endswith("…"))
 
     def test_run_is_logged(self):
         alert = {**self.result["alert"]}

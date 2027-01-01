@@ -135,7 +135,8 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(message.keys(), {"topic", "title", "message"})
         self.assertEqual(message["topic"], TOPIC)
         self.assertRegex(message["title"], "^(YES|MAYBE|NO): ")
-        self.assertIn("\n\n", message["message"])
+        news = " ".join(ALERT["body"].split())
+        self.assertTrue(message["message"].startswith(f"News: {news}\n\n"))
         self.assertEqual(list(self.inbox.iterdir()), [])
 
     def test_duplicate_is_ignored(self):
@@ -164,6 +165,7 @@ class ServerTests(unittest.TestCase):
             self.assertEqual(self.send(test), (202, {"status": "accepted"}))
         self.assertEqual(self.logged(), [("test", True, "sent", None)] * 2)
         self.assertEqual([message["title"] for message in self.sent], ["Connection works"] * 2)
+        self.assertNotIn("News: ", self.sent[0]["message"])
         self.assertRegex(self.sent[0]["message"], r"received Dec 09, 2026 at \d\d:00:00")
 
     def test_missing_received_time_is_filled_in(self):

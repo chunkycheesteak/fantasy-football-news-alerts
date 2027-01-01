@@ -16,6 +16,7 @@ VERDICTS = ["YES", "MAYBE", "NO"]
 TITLE_CHARACTERS = 50
 BODY_CHARACTERS = 240
 DETAIL_WORDS = 120
+NEWS_CHARACTERS = 300
 OTHER_OPTIONS = 2
 # Smaller average gains than this round to 0.0, so they aren't worth mentioning.
 MIN_OPTION_GAIN = 0.05
@@ -393,6 +394,12 @@ def template_message(result):
         "body": shorten(league_prefix(result) + body, BODY_CHARACTERS),
         "detail": " ".join(" ".join(parts).split()[:DETAIL_WORDS]),
     }
+
+
+def add_news(message, alert, label="News"):
+    """Return the message with the alert's own words first, shortened only if they're very long."""
+    news = shorten(" ".join(alert["body"].split()), NEWS_CHARACTERS)
+    return {**message, "body": f"{label}: {news}\n\n{message['body']}"}
 
 
 def write_message(result, nfl_names, ask=ask_claude):
